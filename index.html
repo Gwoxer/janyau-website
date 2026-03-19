@@ -1,137 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Janyau Textile Fashion House</title>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janyau Textile Fashion House</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', sans-serif; background:#fdfdfd; color:#333; }
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f5f5;
-    }
+  /* Header */
+  .main-header { text-align:center; padding:30px 20px; background:#ff4757; color:white; position:relative; }
+  .logo-container { position:relative; display:inline-block; animation:logo-bounce 2s infinite alternate; }
+  .logo-container img { height:120px; border-radius:12px; }
+  .fashion-badge { position:absolute; top:-15px; right:-15px; width:70px; height:70px; background:radial-gradient(circle,#ff6b81,#ffd700); border-radius:50%; box-shadow:0 5px 12px rgba(0,0,0,0.4); transform:rotate(-15deg); animation:shimmer 2s infinite; }
+  @keyframes shimmer { 0% { box-shadow:0 5px 12px rgba(255,107,129,0.5),0 0 0 rgba(255,255,255,0); } 50% { box-shadow:0 5px 12px rgba(255,107,129,1),0 0 20px rgba(255,255,255,0.7); } 100% { box-shadow:0 5px 12px rgba(255,107,129,0.5),0 0 0 rgba(255,255,255,0); } }
+  @keyframes logo-bounce { 0%{transform:translateY(0);} 50%{transform:translateY(-8px);} 100%{transform:translateY(0);} }
+  .main-header h1 { font-size:2rem; margin:15px 0; }
+  .main-header nav a { display:inline-block; margin:0 15px; color:white; text-decoration:none; font-weight:bold; font-size:1.1rem; transition:0.3s; }
+  .main-header nav a:hover { color:#ffeaa7; }
 
-    header {
-      background: linear-gradient(45deg, #ff6f61, #ff3b2e);
-      color: white;
-      text-align: center;
-      padding: 25px;
-    }
+  /* Gallery grid */
+  .gallery {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    padding:30px;
+  }
+  .gallery img {
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s, filter 0.3s;
+    cursor:pointer;
+  }
+  .gallery img:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow:0 10px 20px rgba(255,107,129,0.3);
+    filter: brightness(1.2);
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce {
+    0% { transform: scale(1.02) translateY(0); }
+    50% { transform: scale(1.07) translateY(-8px); }
+    100% { transform: scale(1.02) translateY(0); }
+  }
 
-    header h1 {
-      margin: 0;
-      font-size: 28px;
-    }
+  /* Contact */
+  .contact { background:#2f3542; color:white; padding:40px 20px; text-align:center; }
+  .contact h2 { color:#ff6b81; margin-bottom:20px; font-size:2rem; }
+  .contact p { color:white; font-size:1rem; margin:8px 0; }
 
-    header p {
-      margin: 5px 0 0 0;
-      font-size: 16px;
-    }
+  /* Social Icons */
+  .social-icons { margin:20px 0; display:flex; justify-content:center; flex-wrap:wrap; gap:15px; animation:icons-bounce 2s infinite alternate; }
+  .social-icons a { font-size:35px; color:white; transition: transform 0.3s, color 0.3s; }
+  .social-icons a:hover { transform: scale(1.3) rotate(10deg); color:#ff6b81; }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 15px;
-      padding: 15px;
-    }
+  @keyframes icons-bounce { 0%{transform:translateY(0);} 50%{transform:translateY(-5px);} 100%{transform:translateY(0);} }
 
-    .card {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      text-align: center;
-      transition: transform 0.3s;
-    }
+  .contact a.button { background:#ff6b81; padding:10px 20px; border-radius:6px; display:inline-block; margin:5px 10px; color:white; text-decoration:none; font-weight:bold; transition:0.3s; }
+  .contact a.button:hover { background:#ff4757; transform:scale(1.05); }
 
-    .card:hover {
-      transform: scale(1.05);
-    }
-
-    .card img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-    }
-
-    .card h3 {
-      margin: 10px;
-      font-size: 16px;
-    }
-
-    .card button {
-      background: #ff6f61;
-      color: white;
-      border: none;
-      padding: 8px 10px;
-      margin-bottom: 10px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-
-    .card button:hover {
-      background: #ff3b2e;
-    }
-
-    .social {
-      text-align: center;
-      padding: 15px;
-      margin-bottom: 20px;
-    }
-
-    .social a {
-      text-decoration: none;
-      display: inline-block;
-      margin: 0 10px;
-      padding: 10px 15px;
-      background: #4267B2;
-      color: white;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-
-    .social a.whatsapp {
-      background: #25D366;
-    }
-
-    .social a:hover {
-      opacity: 0.8;
-    }
-
-  </style>
+  @media (max-width:768px) {
+    .logo-container img { height:90px; }
+    .fashion-badge { width:50px; height:50px; top:-10px; right:-10px; }
+    .main-header h1 { font-size:1.5rem; }
+    .main-header nav a { display:block; margin:10px 0; font-size:1rem; }
+  }
+</style>
 </head>
-
 <body>
 
-<header>
-  <h1>Janyau Textile Fashion House 😍</h1>
-  <p>Kyawawan kayan zamani na musamman</p>
+<header class="main-header">
+  <div class="logo-container">
+    <img src="images/JTFH_logo.png" alt="Janyau Textile Fashion House Logo">
+    <div class="fashion-badge"></div>
+  </div>
+  <h1>Janyau Textile Fashion House</h1>
+  <nav>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<div class="gallery">
-  <!-- AUTO GENERATED CARDS FOR IMG1 TO IMG36 -->
-  <!-- Copy this block and update img src if more images -->
-  <script>
-    for (let i=1; i<=36; i++) {
-      document.write(`
-        <div class="card">
-          <img src="images/img${i}.jpeg">
-          <h3>Product ${i}</h3>
-          <a class="whatsapp" href="https://wa.me/2349129262527?text=Ina%20so%20in%20sayi%20Product%20${i}" target="_blank">
-            <button>Sayi Yanzu</button>
-          </a>
-        </div>
-      `);
-    }
-  </script>
-</div>
+<!-- Gallery grid -->
+<section class="gallery" id="gallery">
+  <img src="images/img1.jpeg" alt="Fashion 1">
+  <img src="images/img2.jpeg" alt="Fashion 2">
+  <img src="images/img3.jpeg" alt="Fashion 3">
+  <img src="images/img4.jpeg" alt="Fashion 4">
+  <img src="images/img5.jpeg" alt="Fashion 5">
+  <img src="images/img6.jpeg" alt="Fashion 6">
+  <img src="images/img7.jpeg" alt="Fashion 7">
+</section>
 
-<div class="social">
-  <a class="whatsapp" href="https://wa.me/2349129262527?text=Ina%20so%20in%20sayi%20abu%20daya%20da%20na gani" target="_blank">WhatsApp</a>
-  <a href="https://www.facebook.com/KingahmardTermux" target="_blank">Facebook</a>
-</div>
+<!-- Contact -->
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <p>📍 Area One, Durumi, near Living Faith Church, opposite Oringo Garden, close to the Izala Mosque</p>
+  <p>📞 +2348030963505 / +2347045454096 / +2349129262527</p>
+
+  <div class="social-icons">
+    <a href="https://twitter.com/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-twitter"></i></a>
+    <a href="https://instagram.com/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://t.me/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-telegram"></i></a>
+    <a href="https://facebook.com/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://youtube.com/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://snapchat.com/add/janyau_textile_fashion_hause" target="_blank"><i class="fab fa-snapchat"></i></a>
+    <a href="https://wa.me/2348030963505" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+
+  <a href="https://wa.me/2348030963505" target="_blank" class="button">WhatsApp 1</a>
+  <a href="https://wa.me/2347045454096" target="_blank" class="button">WhatsApp 2</a>
+</section>
 
 </body>
 </html>
